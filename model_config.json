@@ -1,0 +1,9 @@
+{
+  "model_info": {
+    "name": "Qwen/Qwen2.5-3B-Instruct"
+  },
+  "hidden_states": {
+    "layers": [15, 20, 30],
+    "mode": "last_token"
+  }
+}

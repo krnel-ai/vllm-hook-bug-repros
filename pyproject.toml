@@ -1,0 +1,34 @@
+[project]
+name = "vllm-hook-bug-demo"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Kimberly Wilber", email = "kimmy@kjwilber.org" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    # Requires CUDA on Linux
+    "vllm-hook-plugins ; sys_platform == 'linux'",
+    "vllm>=0.19.0 ; sys_platform == 'linux'",
+    #"vllm==0.19.1rc1.dev36 ; sys_platform == 'linux'",
+    "safetensors>=0.7.0",
+    "hf-transfer",
+    "transformers==4.56.1",
+    "ipython",
+    "requests",
+    "torch>=2.10.0",
+]
+[tool.uv.sources]
+vllm-hook-plugins = { git = "https://github.com/IBM/vLLM-Hook/", subdirectory = "vllm_hook_plugins/" }
+
+[build-system]
+requires = ["uv_build>=0.8.22,<0.9.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.2.0",
+    "ipywidgets>=8.1.8",
+    "jupyterlab>=4.5.6",
+]
