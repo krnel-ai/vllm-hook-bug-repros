@@ -12,6 +12,7 @@
 #     "ipython",
 #     "requests",
 #     "lorem-text",
+#     "pandas",
 # ]
 # [tool.uv.sources]
 # vllm-hook-plugins = { git = "https://github.com/IBM/vLLM-Hook/", subdirectory = "vllm_hook_plugins/" }
@@ -31,6 +32,7 @@ import torch
 import random
 import requests
 from pathlib import Path
+import pandas as pd
 
 mp.set_start_method("spawn", force=True)
 os.environ["VLLM_USE_V1"] = "1"
@@ -62,7 +64,7 @@ if __name__ == "__main__":
         config_file=str(model_config_json_path),
         download_dir=cache_dir,
         gpu_memory_utilization=0.7,
-        max_model_len=2048,
+        max_model_len=20480,
         trust_remote_code=True,
         dtype=torch.float16,
         enable_prefix_caching=False,
@@ -82,9 +84,13 @@ if __name__ == "__main__":
         return time() - start
 
     results = {}
-    for count in [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500]:
+    coefs = [1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0, 3.0, 4.0, 5.0]
+    coefs = [octave * coef for octave in [100, 1000, 10000] for coef in coefs]
+    for count in coefs:
+        count = int(count)
         duration = measure_performance(count)
         print(f"Count: {count}, Duration: {duration:.2f} seconds")
         results[count] = duration
 
-    print(results)
+    df = pd.DataFrame(list(results.items()), columns=["Count", "Duration"])
+    print(df)
